@@ -4,6 +4,9 @@
 body {
   --paper: #fff;
   --ink: #151515;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   margin: 0;
   padding: 8px 16px 28px;
   background: var(--paper);
@@ -13,11 +16,19 @@ body {
 body.dark { --paper: #101010; --ink: #fafafa; }
 .dark .logo img { filter: invert(1); }
 
-main { max-width: 400px; margin: auto; text-align: center; }
+main {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 400px);
+  min-height: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+main > :not(.logo) { flex: none; }
 button { border: 0; background: transparent; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.logo { display: block; width: 100%; margin: auto; padding: 0; }
-.logo img { display: block; width: 100%; height: auto; }
+.logo { width: 100%; aspect-ratio: 261 / 392; min-height: 0; margin: 0 auto; padding: 0; }
+.logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 #links { display: flex; flex-wrap: wrap; justify-content: center; }
 #links a {
@@ -46,8 +57,30 @@ button { border: 0; background: transparent; color: inherit; cursor: pointer; }
   pointer-events: none;
 }
 #links a:hover span, #links a:focus-visible span { opacity: 1; }
-footer { margin-top: 24px; font-size: .82rem; font-style: italic; }
-#surprise { margin: 12px auto; }
+footer { margin-top: 32px; font-size: .82rem; font-style: italic; }
+#surprise { position: relative; display: grid; place-items: center; width: 32px; height: 32px; }
+#surprise-hint {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  width: max-content;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .8rem;
+  visibility: hidden;
+}
+#surprise:hover #surprise-hint, #surprise:focus #surprise-hint { visibility: visible; }
+
+@media (width > 600px) {
+  nav { margin: 24px -36px 0; }
+  .dark #links {
+    display: grid;
+    /* Four links on the left and five on the right share equal space. */
+    grid-template-columns: repeat(4, 1.25fr) 32px repeat(5, 1fr);
+    align-items: center;
+  }
+}
 
 @media (max-width: 600px) {
   body { padding-top: 76px; }
